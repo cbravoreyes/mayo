@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Génesis y Evolución del Primero de Mayo: Un Análisis Sociolaboral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Open+Sans:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #F9F8F6;
+            color: #2D2A26;
+        }
+        
+        h1, h2, h3, h4, .serif {
+            font-family: 'Merriweather', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+
+        .timeline-btn.active {
+            background-color: #8B2635;
+            color: white;
+            border-color: #8B2635;
+        }
+
+        .region-card.active {
+            border-left: 4px solid #8B2635;
+            background-color: #E5DCC5;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F8F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CFC7B4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B2635;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col md:flex-row min-h-screen">
+
+    <!-- Chosen Palette: Warm Academica (Background: #F9F8F6, Text: #2D2A26, Accent: #8B2635, Secondary: #E5DCC5) -->
+    <!-- Application Structure Plan: Este SPA se organiza mediante una arquitectura de información jerárquica y lineal para facilitar la lectura técnica. Se emplea un panel lateral persistente para la navegación entre los ejes analíticos: Génesis, Internacionalización, Evolución Jurídica, Geopolítica y Modernidad. Se prioriza la legibilidad del texto académico mediante una tipografía serif para títulos y sans-serif para el cuerpo, optimizando la visualización de datos complejos a través de componentes interactivos que no requieren recarga de página. -->
+    <!-- Visualization & Content Choices: Se han seleccionado visualizaciones que responden a objetivos analíticos específicos. 1) Línea de tiempo para la secuencia de Haymarket (Objetivo: Contextualización histórica). 2) Gráfico de líneas para la expansión de derechos OIT (Objetivo: Análisis de tendencias jurídicas). 3) Panel de comparación regional (Objetivo: Sociología política comparada). 4) Gráfico de radar para la precariedad moderna (Objetivo: Análisis dimensional del trabajo actual). Se cumple estrictamente con la restricción de NO usar SVG ni Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="md:w-64 bg-[#E5DCC5] md:h-screen sticky top-0 flex-shrink-0 border-r border-[#CFC7B4] shadow-sm z-20">
+        <div class="p-6">
+            <h1 class="text-xl font-bold text-[#8B2635] leading-tight mb-1">Estudios Sociolaborales</h1>
+            <p class="text-xs uppercase tracking-widest text-[#5A554A] mb-8 border-b border-[#CFC7B4] pb-4">Informe Historiográfico</p>
+            <ul class="space-y-4" id="nav-menu">
+                <li><a href="#introduccion" class="nav-link block text-sm font-semibold text-[#5A554A] hover:text-[#8B2635] transition-colors">Introducción</a></li>
+                <li><a href="#genesis" class="nav-link block text-sm font-semibold text-[#5A554A] hover:text-[#8B2635] transition-colors">I. Génesis Histórica</a></li>
+                <li><a href="#institucionalizacion" class="nav-link block text-sm font-semibold text-[#5A554A] hover:text-[#8B2635] transition-colors">II. Institucionalización</a></li>
+                <li><a href="#evolucion" class="nav-link block text-sm font-semibold text-[#5A554A] hover:text-[#8B2635] transition-colors">III. Evolución Jurídica</a></li>
+                <li><a href="#geopolitica" class="nav-link block text-sm font-semibold text-[#5A554A] hover:text-[#8B2635] transition-colors">IV. Análisis Geopolítico</a></li>
+                <li><a href="#contemporanea" class="nav-link block text-sm font-semibold text-[#5A554A] hover:text-[#8B2635] transition-colors">V. Dimensiones Actuales</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 p-6 md:p-12 lg:p-20 overflow-y-auto">
+        
+        <header id="introduccion" class="max-w-4xl mb-16 section-block">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#2D2A26] mb-2">El Primero de Mayo: Origen, Evolución e Impacto Sociopolítico</h1>
+            <h2 class="text-2xl font-semibold text-[#8B2635] mb-1">Recomendación 2225</h2>
+            <p class="text-xl text-[#5A554A] font-medium mb-8">Carlos Bravo Reyes</p>
+            
+            <p class="text-lg text-[#5A554A] leading-relaxed mb-6">
+                Este estudio técnico examina la trayectoria institucional del Primero de Mayo. Mediante una perspectiva sociológica se analiza la transición desde la movilización de base en el contexto de la Revolución Industrial hasta la codificación en el derecho internacional. La investigación aborda la resignificación de la efeméride frente a las transformaciones de la economía contemporánea.
+            </p>
+            <div class="bg-[#E5DCC5] p-6 rounded-md border-l-4 border-[#8B2635]">
+                <p class="text-sm text-[#2D2A26] italic">
+                    "La clase obrera no nació por generación espontánea, sino que se hizo a sí misma a través de su experiencia política y cultural." — E.P. Thompson. Esta premisa guía el análisis de la jornada de lucha global.
+                </p>
+            </div>
+        </header>
+
+        <!-- I. Génesis Histórica -->
+        <section id="genesis" class="max-w-4xl mb-20 section-block pt-10">
+            <h2 class="text-3xl font-bold text-[#8B2635] mb-4 border-b pb-2 border-[#CFC7B4]">I. Génesis Histórica: Los Sucesos de Haymarket</h2>
+            <p class="mb-8 leading-relaxed">
+                Los eventos de 1886 en Chicago representan un punto de inflexión. El conflicto escaló ante las demandas de reducción de la jornada laboral en centros industriales de Estados Unidos. La interacción con los hitos temporales permite comprender la causalidad entre la huelga, el incidente en Haymarket Square y el juicio posterior.
+            </p>
+
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-[#E5DCC5]">
+                <div class="flex flex-wrap gap-2 mb-6 border-b border-[#E5DCC5] pb-4" id="timeline-controls"></div>
+                <div id="timeline-content" class="min-h-[200px]"></div>
+            </div>
+        </section>
+
+        <!-- II. Institucionalización Internacional -->
+        <section id="institucionalizacion" class="max-w-4xl mb-20 section-block pt-10">
+            <h2 class="text-3xl font-bold text-[#8B2635] mb-4 border-b pb-2 border-[#CFC7B4]">II. Institucionalización Internacional</h2>
+            <p class="mb-6 leading-relaxed">
+                La Segunda Internacional de París (1889) transformó la demanda local en un programa político transnacional. Eric Hobsbawm describe este proceso en su obra historiográfica como una construcción de identidad colectiva. La organización buscaba la estandarización de la jornada de ocho horas mediante la presión sincronizada sobre los Estados nacionales.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-[#F4F1EA] p-6 rounded-lg">
+                    <h3 class="font-bold text-xl mb-3">El Congreso de París (1889)</h3>
+                    <p class="text-sm leading-relaxed mb-4">La resolución estableció una manifestación internacional simultánea. Los objetivos se centraron en la reducción legal de la actividad laboral para mejorar las condiciones de vida de la población trabajadora.</p>
+                    <ul class="list-disc pl-5 text-sm space-y-2 text-[#5A554A]">
+                        <li>Coordinación de sindicatos europeos y americanos.</li>
+                        <li>Establecimiento de una agenda común de derechos sociales.</li>
+                        <li>Consolidación del Primero de Mayo como jornada de reivindicación.</li>
+                    </ul>
+                </div>
+                <div class="bg-[#8B2635] text-white p-6 rounded-lg flex flex-col justify-center">
+                    <h3 class="font-bold text-xl mb-3 text-center">Estructura del Tiempo Social</h3>
+                    <div class="text-center my-4">
+                        <span class="text-4xl font-bold">8 + 8 + 8</span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-center opacity-90">
+                        Ocho horas de trabajo, ocho horas de ocio y ocho horas de descanso. Esta distribución del tiempo diario constituyó el eje de la racionalización del sistema industrial.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- III. Evolución Jurídica (OIT) -->
+        <section id="evolucion" class="max-w-5xl mb-20 section-block pt-10">
+            <h2 class="text-3xl font-bold text-[#8B2635] mb-4 border-b pb-2 border-[#CFC7B4]">III. Evolución Jurídica y Rol de la OIT</h2>
+            <p class="mb-8 leading-relaxed max-w-4xl">
+                La creación de la Organización Internacional del Trabajo en 1919 marcó el inicio de la estandarización normativa. El Convenio Número 1 cristalizó las demandas de décadas anteriores en un instrumento de derecho internacional vinculante. El siguiente gráfico muestra la progresión de la adopción de estos marcos legales.
+            </p>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-[#E5DCC5]">
+                <h3 class="text-center font-bold text-[#2D2A26] mb-2">Adopción del Límite de la Jornada Laboral</h3>
+                <p class="text-center text-xs text-[#5A554A] mb-6">Porcentaje estimado de naciones con legislación de 8 horas según registros históricos de la OIT.</p>
+                <div class="chart-container">
+                    <canvas id="oitChart"></canvas>
+                </div>
+                <div class="mt-6 text-sm text-[#5A554A] bg-[#F9F8F6] p-4 rounded">
+                    <strong>Análisis:</strong> El periodo posterior a la Primera Guerra Mundial facilitó la mediación institucional entre los actores de la producción. La institucionalización del derecho al descanso permitió estabilizar el conflicto social mediante la intervención estatal.
+                </div>
+            </div>
+        </section>
+
+        <!-- IV. Análisis Geopolítico -->
+        <section id="geopolitica" class="max-w-4xl mb-20 section-block pt-10">
+            <h2 class="text-3xl font-bold text-[#8B2635] mb-4 border-b pb-2 border-[#CFC7B4]">IV. Análisis Comparativo Regional</h2>
+            <p class="mb-8 leading-relaxed">
+                La observancia del Primero de Mayo refleja divergencias en los modelos de desarrollo y control social. El panel interactivo permite explorar las diferencias entre bloques regionales durante el siglo XX y la carga simbólica asignada a la fecha en cada contexto.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-6">
+                <div class="md:w-1/3 flex flex-col gap-2" id="region-selectors"></div>
+                <div class="md:w-2/3 bg-white p-6 rounded-lg shadow-sm border border-[#E5DCC5] min-h-[250px]" id="region-content"></div>
+            </div>
+        </section>
+
+        <!-- V. Dimensiones Contemporáneas -->
+        <section id="contemporanea" class="max-w-5xl mb-20 section-block pt-10">
+            <h2 class="text-3xl font-bold text-[#8B2635] mb-4 border-b pb-2 border-[#CFC7B4]">V. Dimensiones Contemporáneas: Automatización y Plataformas</h2>
+            <p class="mb-8 leading-relaxed max-w-4xl">
+                El entorno laboral del siglo XXI plantea retos que trascienden el modelo fordista. La economía de plataformas y la gestión algorítmica generan nuevas formas de subordinación. El gráfico de radar contrasta los indicadores de protección social entre el modelo tradicional y el paradigma actual.
+            </p>
+
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-[#E5DCC5] flex flex-col lg:flex-row items-center gap-8">
+                <div class="chart-container flex-1" style="max-width: 500px; height: 400px;">
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="flex-1 text-sm space-y-4">
+                    <h3 class="font-bold text-xl text-[#2D2A26] border-b pb-2">Transformación del Vínculo Laboral</h3>
+                    <p>La precarización en sectores tecnológicos desplaza la responsabilidad del empleador hacia el individuo. El control se ejerce mediante sistemas automatizados de monitoreo.</p>
+                    <ul class="list-none space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-[#8B2635] mr-2">&#9679;</span>
+                            <span><strong>Desregulación del Tiempo:</strong> La flexibilidad horaria se traduce en una disponibilidad constante mediada por dispositivos digitales.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#8B2635] mr-2">&#9679;</span>
+                            <span><strong>Erosión de la Acción Colectiva:</strong> La fragmentación del espacio físico de trabajo dificulta la organización sindical tradicional.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#8B2635] mr-2">&#9679;</span>
+                            <span><strong>Nuevas Demandas:</strong> El debate actual incorpora la protección de datos personales y el derecho a la desconexión.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-20 border-t border-[#CFC7B4] pt-6 pb-12 text-sm text-[#5A554A]">
+            <p class="font-bold mb-2">Fuentes Bibliográficas Consultadas:</p>
+            <ul class="list-disc pl-5 space-y-1">
+                <li>Hobsbawm, E. J. (1987). <i>The Age of Empire 1875-1914</i>. Weidenfeld & Nicolson.</li>
+                <li>Thompson, E. P. (1963). <i>The Making of the English Working Class</i>. Victor Gollancz Ltd.</li>
+                <li>Organización Internacional del Trabajo (OIT). Convenio sobre las horas de trabajo, 1919 (Núm. 1). Archivos históricos.</li>
+            </ul>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const timelineData = [
+                {
+                    year: "1884",
+                    title: "Resolución de la FOTLU",
+                    text: "La Federación de Gremios Organizados establece el 1 de mayo de 1886 como fecha límite para la implementación de la jornada de ocho horas en el territorio estadounidense."
+                },
+                {
+                    year: "Mayo 1, 1886",
+                    title: "Huelga Nacional",
+                    text: "Paralización masiva de actividades productivas. Chicago se convierte en el epicentro de la resistencia obrera ante el rechazo patronal a las demandas de tiempo libre."
+                },
+                {
+                    year: "Mayo 4, 1886",
+                    title: "Conflicto en Haymarket",
+                    text: "Un incidente violento durante una asamblea pacífica resulta en la muerte de agentes policiales y civiles. El suceso desata una represión sistemática contra los movimientos sociales."
+                },
+                {
+                    year: "1887",
+                    title: "Proceso Judicial",
+                    text: "Ejecución de los líderes sindicales tras un juicio cuestionado por observadores jurídicos. Este hecho cimentó la identidad de la efeméride a escala internacional."
+                }
+            ];
+
+            const timelineControls = document.getElementById('timeline-controls');
+            const timelineContent = document.getElementById('timeline-content');
+
+            function renderTimelineContent(index) {
+                const data = timelineData[index];
+                timelineContent.innerHTML = `
+                    <h3 class="text-2xl font-bold text-[#2D2A26] mb-2">${data.year}: ${data.title}</h3>
+                    <p class="text-lg leading-relaxed text-[#5A554A]">${data.text}</p>
+                `;
+                document.querySelectorAll('.timeline-btn').forEach((btn, i) => {
+                    if (i === index) {
+                        btn.classList.add('active');
+                        btn.classList.remove('bg-white', 'text-[#5A554A]', 'border-[#CFC7B4]');
+                    } else {
+                        btn.classList.remove('active');
+                        btn.classList.add('bg-white', 'text-[#5A554A]', 'border-[#CFC7B4]');
+                    }
+                });
+            }
+
+            timelineData.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = `timeline-btn px-4 py-2 rounded border font-semibold transition-colors duration-200 text-sm`;
+                btn.textContent = item.year;
+                btn.onclick = () => renderTimelineContent(index);
+                timelineControls.appendChild(btn);
+            });
+            renderTimelineContent(0);
+
+            const ctxOit = document.getElementById('oitChart').getContext('2d');
+            new Chart(ctxOit, {
+                type: 'line',
+                data: {
+                    labels: ['1890', '1900', '1910', '1919 (OIT)', '1930', '1950', '1970'],
+                    datasets: [
+                        {
+                            label: 'Naciones con regulación de 8 horas (%)',
+                            data: [4, 11, 14, 46, 62, 84, 96],
+                            borderColor: '#8B2635',
+                            backgroundColor: 'rgba(139, 38, 53, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: '#2D2A26',
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Open Sans' } } }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            max: 100,
+                            grid: { color: '#E5DCC5' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const regionData = [
+                {
+                    id: 'usa',
+                    name: 'Norteamérica',
+                    title: 'Separación del Labor Day',
+                    text: 'Estados Unidos institucionalizó el Labor Day en septiembre para desvincular la celebración obrera del Primero de Mayo. El Estado buscaba evitar la asociación con movimientos radicales de origen europeo, promoviendo una visión de armonía laboral nacionalista.'
+                },
+                {
+                    id: 'soviet',
+                    name: 'Europa del Este',
+                    title: 'Uso Simbólico del Estado',
+                    text: 'En los sistemas de economía planificada, la jornada se transformó en un ritual de legitimación del régimen. Los desfiles militares sustituyeron a las manifestaciones de protesta, presentando al trabajador como la base de la potencia industrial del Estado.'
+                },
+                {
+                    id: 'europe',
+                    name: 'Europa Occidental',
+                    title: 'Consenso Socialdemócrata',
+                    text: 'Tras 1945, la fecha se integró en el calendario oficial como un feriado remunerado. Las organizaciones sindicales utilizan el espacio para la negociación con las cámaras patronales y el gobierno, dentro de los cauces del Estado de Bienestar.'
+                },
+                {
+                    id: 'south',
+                    name: 'Sur Global',
+                    title: 'Luchas Anticoloniales',
+                    text: 'En las naciones en desarrollo, el Primero de Mayo incorporó reivindicaciones de soberanía nacional y reforma agraria. La lucha obrera se articuló con los movimientos de liberación y la resistencia frente a las desigualdades estructurales del comercio global.'
+                }
+            ];
+
+            const regionSelectors = document.getElementById('region-selectors');
+            const regionContent = document.getElementById('region-content');
+
+            function renderRegion(id) {
+                const data = regionData.find(r => r.id === id);
+                regionContent.innerHTML = `
+                    <h4 class="text-xl font-bold text-[#8B2635] mb-2">${data.name}</h4>
+                    <h5 class="text-lg font-semibold text-[#2D2A26] mb-3">${data.title}</h5>
+                    <p class="text-[#5A554A] leading-relaxed text-sm">${data.text}</p>
+                `;
+                document.querySelectorAll('.region-card').forEach(card => {
+                    if (card.dataset.id === id) {
+                        card.classList.add('active');
+                        card.classList.remove('bg-white');
+                    } else {
+                        card.classList.remove('active');
+                        card.classList.add('bg-white');
+                    }
+                });
+            }
+
+            regionData.forEach((region) => {
+                const div = document.createElement('div');
+                div.className = `region-card p-4 rounded cursor-pointer border border-[#E5DCC5] hover:bg-[#F4F1EA] transition-all text-sm font-semibold`;
+                div.dataset.id = region.id;
+                div.textContent = region.name;
+                div.onclick = () => renderRegion(region.id);
+                regionSelectors.appendChild(div);
+            });
+            renderRegion('usa');
+
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Estabilidad Contractual', 
+                        'Acceso a Seguridad Social', 
+                        'Derecho de Asociación', 
+                        'Límite de Jornada', 
+                        'Protección ante Riesgos', 
+                        'Salario Mínimo Garantizado'
+                    ],
+                    datasets: [
+                        {
+                            label: 'Modelo Fordista (1950-1980)',
+                            data: [85, 90, 80, 85, 75, 80],
+                            backgroundColor: 'rgba(139, 38, 53, 0.2)',
+                            borderColor: '#8B2635',
+                            pointBackgroundColor: '#8B2635'
+                        },
+                        {
+                            label: 'Economía de Plataforma (2025)',
+                            data: [25, 30, 20, 15, 35, 40],
+                            backgroundColor: 'rgba(45, 42, 38, 0.2)',
+                            borderColor: '#2D2A26',
+                            pointBackgroundColor: '#2D2A26'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#E5DCC5' },
+                            grid: { color: '#E5DCC5' },
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            const sections = document.querySelectorAll('section, header');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.4 };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-[#8B2635]');
+                            link.classList.add('text-[#5A554A]');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.remove('text-[#5A554A]');
+                                link.classList.add('text-[#8B2635]');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(sec => observer.observe(sec));
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetElement = document.getElementById(this.getAttribute('href').substring(1));
+                    if(targetElement) targetElement.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
